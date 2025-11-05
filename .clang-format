@@ -1,0 +1,19 @@
+BasedOnStyle: LLVM
+
+UseTab: ForIndentation
+IndentWidth: 4
+TabWidth: 4
+
+AllowShortFunctionsOnASingleLine: None
+BinPackArguments: false
+BinPackParameters: false
+
+IncludeCategories:
+  - Regex: '^".*"'
+    Priority: 1
+  - Regex: "^<.*>"
+    Priority: 2
+
+ColumnLimit: 80
+AlignConsecutiveAssignments: false
+PointerAlignment: Right
