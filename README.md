@@ -2,10 +2,10 @@
 
 ### Architecture
 Halo is a persistent key-value store, based on the design principles of [Bitcask](https://riak.com/assets/bitcask-intro.pdf).
-It uses an append-only log file for data persistence and a fully in-memmory hash index for fast lookups. \
+It uses an append-only log file for data persistence and a fully in-memory hash index for fast lookups. \
 All writes are appended to a single log file on disk to provide fast write performance and avoid random disk access. \
 A memory-mapped hash map index stores the location of the latest value for every key. \
-The index is guareded by an rwlock shared across processes.
+The index is guarded by an rwlock shared across processes.
 
 ### Usage
 
@@ -57,7 +57,7 @@ To build and run the complete test suite, run:
 make clean && make test
 ```
 
-## Limitation
+## Limitations
 - Crash recovery latency: a write operation happens in two steps: appending to the log and updating the index. If a process crashes in between, the DIRTY flag is set. The next `halo` command to run will detect this and trigger a full index rebuild from the log. 
 While this guarantees consistency, this first command will be slow as it pays the recovery cost.
 
@@ -78,3 +78,6 @@ While this guarantees consistency, this first command will be slow as it pays th
 - Robust locking: replace the pthread_rwlock_t with a robust mutex or explore a custom, lock-free data structure for the index.
 
 - Network daemon: implement an optional daemon mode that wraps the core API in a simple TCP server to turn it into a true database server.
+
+# License
+This project is licensed under the [MIT License](https://opensource.org/license/mit)
